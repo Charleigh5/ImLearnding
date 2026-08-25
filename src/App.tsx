@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
-import Anatomy from "./components/Anatomy";
-import Architecture from "./components/Architecture";
-import CodePanel from "./components/CodePanel";
-import Dossier from "./components/Dossier";
-import Ledger from "./components/Ledger";
-import Simulation from "./components/Simulation";
-import Terminal from "./components/Terminal";
+import BankOpening from "./components/BankOpening";
+import Evidence from "./components/Evidence";
+import EvoSim from "./components/EvoSim";
+import Findings from "./components/Findings";
+import Patches from "./components/Patches";
+import Pipeline from "./components/Pipeline";
+import Verdict from "./components/Verdict";
 
 const NAV = [
-  { id: "boot", n: "00", l: "boot" },
-  { id: "anatomy", n: "01", l: "anatomy" },
-  { id: "dossier", n: "02", l: "dossier" },
-  { id: "recur", n: "03", l: "recur" },
-  { id: "code", n: "04", l: "code" },
-  { id: "sim", n: "05", l: "sim" },
-  { id: "ledger", n: "06", l: "ledger" },
+  { id: "boot", n: "00", l: "the bank" },
+  { id: "anatomy", n: "01", l: "pipeline" },
+  { id: "evidence", n: "02", l: "evidence" },
+  { id: "dossier", n: "03", l: "dossier" },
+  { id: "patches", n: "04", l: "patches" },
+  { id: "evsim", n: "05", l: "sandbox" },
+  { id: "verdict", n: "06", l: "ledger" },
 ];
 
 function Nav() {
@@ -49,10 +49,10 @@ function Nav() {
     <nav className="fixed top-0 inset-x-0 z-50 border-b hairline bg-ink/85 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-5 md:px-8 h-14 flex items-center gap-6">
         <a href="#boot" className="display font-bold text-lg tracking-wide shrink-0">
-          RECUR<span className="text-amber">▮</span>
+          SkillRL<span className="text-jade">²</span>
         </a>
-        <span className="hidden md:inline font-mono text-[10px] text-dim tracking-widest uppercase">
-          self-improvement audit · karpathy/autoresearch
+        <span className="hidden lg:inline font-mono text-[10px] text-dim tracking-widest uppercase">
+          recursive skill evolution · forensically read
         </span>
         <div className="ml-auto flex items-center gap-1 overflow-x-auto scroll-slim">
           {NAV.map((item) => (
@@ -60,7 +60,7 @@ function Nav() {
               key={item.id}
               href={`#${item.id}`}
               className={`font-mono text-[11px] px-2.5 py-2 whitespace-nowrap transition-colors duration-200 ${
-                active === item.id ? "text-amber" : "text-fog hover:text-snow"
+                active === item.id ? "text-jade" : "text-fog hover:text-snow"
               }`}
             >
               <span className="text-dim mr-1">{item.n}</span>
@@ -70,7 +70,7 @@ function Nav() {
         </div>
       </div>
       <div className="h-[2px] bg-line">
-        <div className="h-full bg-gradient-to-r from-amber via-teal to-cobalt transition-[width] duration-150" style={{ width: `${p}%` }} />
+        <div className="h-full bg-gradient-to-r from-jade via-gold to-coral transition-[width] duration-150" style={{ width: `${p}%` }} />
       </div>
     </nav>
   );
@@ -84,13 +84,13 @@ export default function App() {
       <div className="bg-noise" aria-hidden />
       <Nav />
       <main>
-        <Terminal />
-        <Anatomy />
-        <Dossier />
-        <Architecture />
-        <CodePanel />
-        <Simulation />
-        <Ledger />
+        <BankOpening />
+        <Pipeline />
+        <Evidence />
+        <Findings />
+        <Patches />
+        <EvoSim />
+        <Verdict />
       </main>
     </div>
   );
