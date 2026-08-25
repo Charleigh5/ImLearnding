@@ -45,7 +45,7 @@ export const REQ_STATUS: Record<string, { status: "answered" | "partial" | "pend
       "Resolved by the environment itself: API-only substrate, browser persistence, zero training access. Consequence — L−1 dead, L0–L3 live, L4–L5 anchored. P0 moved from spec to build; this site now runs it on itself.",
   },
   "REQ-03": { status: "pending" },
-  "REQ-04": { status: "pending" },
+  "REQ-04": { status: "partial", note: "planned — sheet 05. Set seeded with 3 live specimens; protocol + judge + wiring designed; awaiting your P3 grading." },
   "REQ-05": { status: "pending" },
   "REQ-06": { status: "pending" },
   "REQ-07": { status: "partial" },
@@ -401,8 +401,8 @@ export const INFO_CLASSES = [
   {
     n: "REQ-04",
     what: "Your ground truth for 'aligned with intent'",
-    why: "The most dangerous sentence in self-improvement is 'it got better' against an unanchored metric. One held-out, human-graded eval set — even 200 cases — turns C3 from vibes into a gate.",
-    unlocks: "C3 thresholds · Goodhart protection",
+    why: "The most dangerous sentence in self-improvement is 'it got better' against an unanchored metric. Sheet 05 plans the whole set — 200 dual-graded cases across six phases, calibrated LLM judge, canary leak detection — and opens it with three live specimens mined from this very conversation.",
+    unlocks: "C3 thresholds · Goodhart protection · sheet 05",
   },
   {
     n: "REQ-05",

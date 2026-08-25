@@ -3,6 +3,7 @@ import Architecture from "./components/Architecture";
 import Epistemics from "./components/Epistemics";
 import Ladder from "./components/Ladder";
 import LedgerSheet from "./components/LedgerSheet";
+import Req04Plan from "./components/Req04Plan";
 import Rewrite from "./components/Rewrite";
 import TitleSheet from "./components/TitleSheet";
 import { SIAProvider, useDwellTracking, useSIA } from "./core/SIAContext";
@@ -13,10 +14,11 @@ const NAV = [
   { id: "architecture", n: "02", l: "the drawing" },
   { id: "ladder", n: "03", l: "ladder" },
   { id: "p0", n: "04", l: "p0 live" },
-  { id: "rewrite", n: "05", l: "correction" },
+  { id: "req04", n: "05", l: "req-04" },
+  { id: "rewrite", n: "06", l: "correction" },
 ];
 
-const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "rewrite"];
+const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite"];
 
 function Nav() {
   const [p, setP] = useState(0);
@@ -100,6 +102,7 @@ function Shell() {
         <Architecture />
         <Ladder />
         <LedgerSheet />
+        <Req04Plan />
         <Rewrite />
       </main>
     </div>

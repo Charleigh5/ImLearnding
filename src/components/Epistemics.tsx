@@ -54,8 +54,12 @@ export default function Epistemics() {
                       </div>
                       <p className="text-fog text-[13.5px] leading-relaxed mt-2">{c.why}</p>
                       {REQ_STATUS[c.n]?.note && (
-                        <div className="mt-3 border-l-2 border-jade/60 bg-jade/5 px-3 py-2">
-                          <p className="font-mono text-[10.5px] text-jade leading-relaxed">
+                        <div
+                          className={`mt-3 border-l-2 px-3 py-2 ${
+                            st === "partial" ? "border-gold/60 bg-gold/5" : "border-jade/60 bg-jade/5"
+                          }`}
+                        >
+                          <p className={`font-mono text-[10.5px] leading-relaxed ${st === "partial" ? "text-gold" : "text-jade"}`}>
                             RESOLUTION ▸ {REQ_STATUS[c.n].note}
                           </p>
                         </div>

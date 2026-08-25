@@ -10,7 +10,8 @@ const SHEET_LABEL: Record<string, string> = {
   architecture: "02 drawing",
   ladder: "03 ladder",
   p0: "04 p0",
-  rewrite: "05 correction",
+  req04: "05 req-04",
+  rewrite: "06 correction",
 };
 
 const TYPE_META: Record<string, { g: string; c: string }> = {
