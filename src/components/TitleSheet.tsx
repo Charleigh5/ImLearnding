@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DWG, TICKER } from "../data/sia";
+import { useSIA } from "../core/SIAContext";
 import { Reveal } from "./Reveal";
 
 const STAGES = [
@@ -21,6 +22,11 @@ const TONE: Record<string, string> = {
 
 export default function TitleSheet() {
   const [sel, setSel] = useState(6); // start on VERIFY — the pivot
+  const { record } = useSIA();
+  const pick = (i: number, k: string) => {
+    record("select", `loop-stage:${k}`);
+    setSel(i);
+  };
   const cx = 250;
   const cy = 250;
   const r = 148;
@@ -65,7 +71,7 @@ export default function TitleSheet() {
                     const y = cy + r * Math.sin(a);
                     const active = i === sel;
                     return (
-                      <g key={s.k} onClick={() => setSel(i)} className="cursor-pointer">
+                      <g key={s.k} onClick={() => pick(i, s.k)} className="cursor-pointer">
                         <rect
                           x={x - 46}
                           y={y - 15}
@@ -129,9 +135,9 @@ export default function TitleSheet() {
                   <span className="text-[0.62em] text-fog">COMPLETE ARCHITECTURE</span>
                 </h1>
                 <div className="mt-6 flex flex-wrap gap-3 items-center">
-                  <span className="stamp text-[11px]">unbuilt</span>
-                  <span className="stamp text-[11px]">spec only</span>
-                  <span className="stamp stamp-gold text-[11px]">do not run without governor</span>
+                  <span className="stamp text-[11px]">rev 0.0.2</span>
+                  <span className="stamp text-[11px]">substrate: api-only</span>
+                  <span className="stamp stamp-gold text-[11px]">do not climb past L3 alone</span>
                 </div>
                 <p className="mt-7 text-fog leading-relaxed max-w-xl text-[15px] md:text-base">
                   A first-revision drawing for a self-improving agent, assembled from four forensically-read codebases:

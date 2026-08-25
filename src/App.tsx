@@ -2,20 +2,26 @@ import { useEffect, useState } from "react";
 import Architecture from "./components/Architecture";
 import Epistemics from "./components/Epistemics";
 import Ladder from "./components/Ladder";
+import LedgerSheet from "./components/LedgerSheet";
 import Rewrite from "./components/Rewrite";
 import TitleSheet from "./components/TitleSheet";
+import { SIAProvider, useDwellTracking, useSIA } from "./core/SIAContext";
 
 const NAV = [
   { id: "boot", n: "00", l: "title sheet" },
   { id: "epistemics", n: "01", l: "epistemics" },
   { id: "architecture", n: "02", l: "the drawing" },
   { id: "ladder", n: "03", l: "ladder" },
-  { id: "rewrite", n: "04", l: "correction" },
+  { id: "p0", n: "04", l: "p0 live" },
+  { id: "rewrite", n: "05", l: "correction" },
 ];
+
+const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "rewrite"];
 
 function Nav() {
   const [p, setP] = useState(0);
   const [active, setActive] = useState("boot");
+  const { events, focus, record } = useSIA();
 
   useEffect(() => {
     let raf = 0;
@@ -43,18 +49,19 @@ function Nav() {
 
   return (
     <nav className="fixed top-0 inset-x-0 z-50 border-b hairline bg-ink/85 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-5 md:px-8 h-14 flex items-center gap-6">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 h-14 flex items-center gap-5">
         <a href="#boot" className="display text-base tracking-wide shrink-0">
           SIA-001<span className="text-cyan">▮</span>
         </a>
-        <span className="hidden lg:inline font-mono text-[10px] text-dim tracking-widest uppercase">
-          self-improving agent · rev 0.0.1
+        <span className="hidden xl:inline font-mono text-[10px] text-dim tracking-widest uppercase">
+          rev 0.0.2 · p0 live
         </span>
         <div className="ml-auto flex items-center gap-1 overflow-x-auto scroll-slim">
           {NAV.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
+              onClick={() => record("nav", item.id)}
               className={`font-mono text-[11px] px-2.5 py-2 whitespace-nowrap transition-colors duration-200 ${
                 active === item.id ? "text-cyan" : "text-fog hover:text-paper"
               }`}
@@ -64,6 +71,13 @@ function Nav() {
             </a>
           ))}
         </div>
+        {/* live instrumentation readout */}
+        <div className="hidden md:flex items-center gap-2 border hairline bg-deep/60 px-3 py-1.5 shrink-0" title="live ledger readout — sheet 04">
+          <span className={`w-1.5 h-1.5 rounded-full ${focus ? "bg-jade pulse-dot" : "bg-line2"}`} />
+          <span className="font-mono text-[10px] text-fog whitespace-nowrap">
+            REC <span className="text-cyan">{events.length}</span>
+          </span>
+        </div>
       </div>
       <div className="h-[2px] bg-line">
         <div className="h-full bg-gradient-to-r from-cyan via-jade to-gold transition-[width] duration-150" style={{ width: `${p}%` }} />
@@ -72,7 +86,8 @@ function Nav() {
   );
 }
 
-export default function App() {
+function Shell() {
+  useDwellTracking(TRACKED);
   return (
     <div className="relative min-h-screen">
       <div className="bg-stage" aria-hidden />
@@ -84,8 +99,17 @@ export default function App() {
         <Epistemics />
         <Architecture />
         <Ladder />
+        <LedgerSheet />
         <Rewrite />
       </main>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SIAProvider>
+      <Shell />
+    </SIAProvider>
   );
 }

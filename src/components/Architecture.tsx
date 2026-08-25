@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { PLANES, SUBSYSTEMS } from "../data/sia";
+import { useSIA } from "../core/SIAContext";
 import { Reveal, SectionHead, StatusTag } from "./Reveal";
 
 export default function Architecture() {
   const [sel, setSel] = useState("D4");
+  const { record } = useSIA();
   const sub = SUBSYSTEMS.find((s) => s.code === sel)!;
   const plane = PLANES.find((p) => p.id === sub.plane)!;
 
@@ -43,7 +45,10 @@ export default function Architecture() {
                     {SUBSYSTEMS.filter((s) => s.plane === p.id).map((s) => (
                       <button
                         key={s.code}
-                        onClick={() => setSel(s.code)}
+                        onClick={() => {
+                          record("select", `subsystem:${s.code}`);
+                          setSel(s.code);
+                        }}
                         className={`subsys text-left border hairline bg-deep/60 px-4 py-3 ${sel === s.code ? "active" : ""}`}
                       >
                         <div className="flex items-center justify-between gap-2">

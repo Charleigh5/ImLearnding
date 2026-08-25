@@ -5,12 +5,67 @@
 
 export const DWG = {
   no: "SIA-001",
-  rev: "0.0.1",
+  rev: "0.0.2",
   scale: "1 : 1",
   drafter: "this conversation",
   date: "2026",
-  sheets: 6,
-  status: "UNBUILT — SPEC",
+  sheets: 7,
+  status: "P0 LIVE — SPEC+BUILD",
+};
+
+/* ---------------- REQ-02 resolution: the substrate ---------------- */
+
+export const SUBSTRATE = {
+  resolvedBy:
+    "Not chosen — observed. Every build in this session is vite build → dist/index.html: static, serverless. The model serving this conversation is API-only with frozen weights. No GPU, no Python, no persistent backend. The substrate answered REQ-02 before you could.",
+  facts: [
+    { l: "model", v: "API-ONLY — WEIGHTS FROZEN" },
+    { l: "runtime", v: "VITE STATIC BUILD" },
+    { l: "compute", v: "THIS BROWSER TAB" },
+    { l: "gpu", v: "NONE" },
+    { l: "persistence", v: "YOUR localStorage" },
+    { l: "training", v: "NOT POSSIBLE HERE" },
+  ],
+  levels: [
+    { l: "L−1", name: "Weights & optimizer", state: "DEAD IN SUBSTRATE", tone: "stamp", note: "No weight access, no training compute — by definition of API-only. Nothing in this tab will ever move a gradient." },
+    { l: "L0", name: "Context", state: "LIVE", tone: "jade", note: "The ledger below is L0 running: every interaction you make on this site becomes ranked context for the next cycle." },
+    { l: "L1", name: "Skills", state: "LIVE", tone: "jade", note: "The learned-path skill is an L1 artifact: proposed from ledger evidence, committed only through the verifier." },
+    { l: "L2", name: "Curriculum", state: "LIVE", tone: "jade", note: "The path re-orders what you practice first. Same substrate as L1 — ordering is data." },
+    { l: "L3", name: "Verifier & reward", state: "LIVE", tone: "jade", note: "Your veto is an E3 audit: it raises the verifier's margin, so the next path must clear a higher bar. The judge is learning from you." },
+    { l: "L4", name: "Objectives", state: "ANCHORED", tone: "gold", note: "Only a human re-weights what counts as good. In every substrate." },
+    { l: "L5", name: "Architecture", state: "ANCHORED", tone: "gold", note: "This drawing may draft its next revision; a human signs it. REV 0.0.2 was such a signature." },
+  ],
+};
+
+export const REQ_STATUS: Record<string, { status: "answered" | "partial" | "pending"; note?: string }> = {
+  "REQ-01": { status: "pending" },
+  "REQ-02": {
+    status: "answered",
+    note:
+      "Resolved by the environment itself: API-only substrate, browser persistence, zero training access. Consequence — L−1 dead, L0–L3 live, L4–L5 anchored. P0 moved from spec to build; this site now runs it on itself.",
+  },
+  "REQ-03": { status: "pending" },
+  "REQ-04": { status: "pending" },
+  "REQ-05": { status: "pending" },
+  "REQ-06": { status: "pending" },
+  "REQ-07": { status: "partial" },
+};
+
+export const P0_BUILD = {
+  files: [
+    { f: "src/core/ledger.ts", role: "B2 + D4 — append-only, hash-chained event log. GN-02 as code: rollback is an entry, never an erasure." },
+    { f: "src/core/verifier.ts", role: "C3 — proposes a reading-path skill from dwell evidence, gates it behind four invariants. GN-01 as code." },
+    { f: "src/core/SIAContext.tsx", role: "The cognitive loop wired to the DOM: perception (observers), memory (ledger), proposal (cycle), governance (veto)." },
+    { f: "src/components/LedgerSheet.tsx", role: "Sheet 04 — the instrumentation made visible: live stream, evidence meters, verdict stamps." },
+  ],
+  gate: [
+    { k: "MIN_EVENTS", v: "≥ 8", why: "no skill from a handful of accidents" },
+    { k: "MIN_TOP_SHARE", v: "≥ 20%", why: "attention must actually concentrate somewhere" },
+    { k: "MIN_SHEETS", v: "≥ 3", why: "a path needs a shape, not a single fixation" },
+    { k: "MARGIN", v: "1.15 + 0.25·vetoes", why: "the judge tightens every time you veto it — L3 live" },
+  ],
+  honesty:
+    "Persistence is your browser. Close the tab and the ledger sleeps; clear site data and the system is amnesiac. That is not a flaw to hide — it is L0, stated plainly. The mechanisms are substrate-portable; the storage is yours.",
 };
 
 export type Status = "SHIPPABLE TODAY" | "NEEDS ENV ACCESS" | "OPEN RESEARCH";
@@ -259,12 +314,20 @@ export const LADDER = [
     how: "C1's gap map drives B4's test suites; spaced repetition (learn-anything's review loop) resurfaces weak spots on a schedule the ledger scores.",
   },
   {
+    level: "L−1",
+    name: "Substrate",
+    changes: "weights, optimizer, training compute",
+    loop: "gradient step → checkpoint → deploy",
+    state: "DEAD IN SUBSTRATE",
+    how: "REQ-02 resolved: this deployment is API-only. No weight access, no training compute, by definition. The drawing acknowledges its own floor — and builds everything above it anyway.",
+  },
+  {
     level: "L3",
     name: "Verifier & Reward",
     changes: "gates, metrics, verdict thresholds",
     loop: "verdict → external audit → recalibrate",
-    state: "STAGED",
-    how: "C3 tightens its own thresholds where E3's audits expose false passes. Self-Rewarding LMs proved judges can improve — and that they must be anchored or they drift.",
+    state: "LIVE TODAY",
+    how: "C3 tightens its own thresholds where E3's audits expose false passes. Live in this substrate: your veto on an accepted path is an E3 audit — it raises the verifier's margin, so the next proposal must clear a higher bar. Try it on sheet 04.",
   },
   {
     level: "L4",

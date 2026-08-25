@@ -6,7 +6,7 @@ export default function Rewrite() {
     <section id="rewrite" className="relative py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <SectionHead
-          sheet="04"
+          sheet="05"
           kicker="correction notice"
           tone="text-stamp"
           title={

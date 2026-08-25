@@ -165,6 +165,23 @@ body {
   0%, 100% { opacity: 0.35; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1.15); }
 }
+.row-in {
+  animation: rowIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.stamp-in {
+  animation: stampIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+@keyframes stampIn {
+  0% { opacity: 0; transform: scale(1.45) rotate(-4deg); }
+  60% { opacity: 1; transform: scale(0.96) rotate(0.5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
 .dashflow {
   stroke-dasharray: 6 7;
   animation: dashmove 1.5s linear infinite;

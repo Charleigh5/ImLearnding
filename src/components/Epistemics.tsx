@@ -1,15 +1,5 @@
-import { INFO_CLASSES, REPOS } from "../data/sia";
+import { INFO_CLASSES, REPOS, REQ_STATUS } from "../data/sia";
 import { Reveal, SectionHead } from "./Reveal";
-
-const ANSWERED: Record<string, "answered" | "partial" | "pending"> = {
-  "REQ-01": "pending",
-  "REQ-02": "pending",
-  "REQ-03": "pending",
-  "REQ-04": "pending",
-  "REQ-05": "pending",
-  "REQ-06": "pending",
-  "REQ-07": "partial",
-};
 
 const DOT: Record<string, string> = {
   answered: "bg-jade text-jade",
@@ -18,8 +8,8 @@ const DOT: Record<string, string> = {
 };
 
 export default function Epistemics() {
-  const counts = Object.values(ANSWERED).reduce(
-    (a, v) => ({ ...a, [v]: (a[v] ?? 0) + 1 }),
+  const counts = Object.values(REQ_STATUS).reduce(
+    (a, v) => ({ ...a, [v.status]: ((a as Record<string, number>)[v.status] ?? 0) + 1 }),
     {} as Record<string, number>
   );
 
@@ -43,7 +33,7 @@ export default function Epistemics() {
         <div className="grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 space-y-3">
             {INFO_CLASSES.map((c, i) => {
-              const st = ANSWERED[c.n];
+              const st = REQ_STATUS[c.n]?.status ?? "pending";
               return (
                 <Reveal key={c.n} delay={i * 50}>
                   <div className="group panel p-5 md:p-6 flex gap-5 transition-all duration-300 hover:border-line2 hover:-translate-y-0.5">
@@ -63,6 +53,13 @@ export default function Epistemics() {
                         </span>
                       </div>
                       <p className="text-fog text-[13.5px] leading-relaxed mt-2">{c.why}</p>
+                      {REQ_STATUS[c.n]?.note && (
+                        <div className="mt-3 border-l-2 border-jade/60 bg-jade/5 px-3 py-2">
+                          <p className="font-mono text-[10.5px] text-jade leading-relaxed">
+                            RESOLUTION ▸ {REQ_STATUS[c.n].note}
+                          </p>
+                        </div>
+                      )}
                       <div className="mt-3 font-mono text-[10.5px] text-dim">
                         <span className="text-cyan">unlocks ▸</span> {c.unlocks}
                       </div>
