@@ -5,12 +5,12 @@
 
 export const DWG = {
   no: "SIA-001",
-  rev: "0.0.2",
+  rev: "0.0.3",
   scale: "1 : 1",
   drafter: "this conversation",
   date: "2026",
-  sheets: 7,
-  status: "P0 LIVE — SPEC+BUILD",
+  sheets: 8,
+  status: "P0 LIVE · L−1 BRIDGE",
 };
 
 /* ---------------- REQ-02 resolution: the substrate ---------------- */
@@ -319,7 +319,7 @@ export const LADDER = [
     changes: "weights, optimizer, training compute",
     loop: "gradient step → checkpoint → deploy",
     state: "DEAD IN SUBSTRATE",
-    how: "REQ-02 resolved: this deployment is API-only. No weight access, no training compute, by definition. The drawing acknowledges its own floor — and builds everything above it anyway.",
+    how: "REQ-02 resolved: this deployment is API-only. No weight access, no training compute, by definition. The drawing acknowledges its own floor — and builds everything above it anyway. Sheet 07 draws the bridge: a local flodl companion hosts L−1 under seeded, hash-sealed, eval-gated runs, while the anchor never moves.",
   },
   {
     level: "L3",
@@ -531,4 +531,7 @@ export const SOURCES = [
   { label: "ChenChenyaqi/learn-anything — recursive learning CLI, read in full", url: "https://github.com/ChenChenyaqi/learn-anything" },
   { label: "vijayvee/Recursive-neural-networks-TensorFlow — CS224d assignment, description-level", url: "https://github.com/vijayvee/Recursive-neural-networks-TensorFlow" },
   { label: "quarqlabs/argus — evidence-gated cognitive runtime, description-level (fetch throttled)", url: "https://github.com/quarqlabs/argus" },
+  { label: "flodl-labs/flodl — Rust deep learning framework, README read in full (v0.8.0)", url: "https://github.com/flodl-labs/flodl" },
+  { label: "flodl-hf — HuggingFace integration crate, parity matrix + verify-export round-trip", url: "https://crates.io/crates/flodl-hf" },
+  { label: "ddp-bench — validation suite vs published numbers (ResNet-20, He et al. 2015 Table 6)", url: "https://github.com/flodl-labs/flodl/blob/main/docs/ddp-benchmark.md" },
 ];
