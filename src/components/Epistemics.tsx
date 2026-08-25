@@ -99,7 +99,7 @@ export default function Epistemics() {
                 <div className="mt-6 border-t hairline pt-5">
                   <p className="text-fog text-[13px] leading-relaxed">
                     REQ-07 is live: every correction you've issued this session — forensic citations, named non-goals,
-                    “don't force anything” — operated as a skill update on the working set. The other six are yours to
+                    “don't force anything” — operated as a skill update on the working set. The remaining four are yours to
                     answer; the drawing sharpens exactly where you do.
                   </p>
                   <p className="font-mono text-[10px] text-dim mt-4 leading-relaxed">

@@ -41,7 +41,7 @@ export default function Ladder() {
               and where it <span className="text-gold">must stop.</span>
             </>
           }
-          sub="Six levels, each changing something deeper than the last. The honest map: two levels are live for an inference-time agent today, two are staged on access you may or may not grant, two are anchored to a human by design. Below, the five general notes that make the ladder safe to climb."
+          sub="Seven rows, each changing something deeper than the last — including the floor this substrate cannot cross. The honest map after REQ-02: four levels live for an inference-time agent today (L0–L3), one dead in substrate (L−1, weights), two anchored to a human by design (L4–L5). Below, the five general notes that make the ladder safe to climb."
         />
 
         <div className="grid lg:grid-cols-12 gap-8">
@@ -88,9 +88,9 @@ export default function Ladder() {
                         </div>
                         <div className="w-20 shrink-0 hidden sm:block">
                           <div className="h-1.5 bg-line overflow-hidden">
-                            <div className={`h-full ${BAR[l.state]}`} style={{ width: `${((i + 1) / 6) * 100}%` }} />
+                            <div className={`h-full ${BAR[l.state]}`} style={{ width: `${((i + 1) / LADDER.length) * 100}%` }} />
                           </div>
-                          <div className="font-mono text-[9px] text-dim mt-1 text-right">depth {i + 1}/6</div>
+                          <div className="font-mono text-[9px] text-dim mt-1 text-right">depth {i + 1}/{LADDER.length}</div>
                         </div>
                       </div>
                       <p className="text-fog text-[13px] leading-relaxed mt-3">{l.how}</p>

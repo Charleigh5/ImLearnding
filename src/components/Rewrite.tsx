@@ -6,7 +6,7 @@ export default function Rewrite() {
     <section id="rewrite" className="relative py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <SectionHead
-          sheet="05"
+          sheet="06"
           kicker="correction notice"
           tone="text-stamp"
           title={
@@ -135,7 +135,7 @@ export default function Rewrite() {
           <div className="font-mono text-[11px] text-dim space-y-1.5 md:text-right">
             <div>
               planes <span className="text-cyan">5</span> · subsystems <span className="text-cyan">14</span> · laws{" "}
-              <span className="text-gold">5</span> · levels <span className="text-jade">6</span> · forced ties{" "}
+              <span className="text-gold">5</span> · levels <span className="text-jade">7</span> · forced ties{" "}
               <span className="text-paper">0</span>
             </div>
             <div>nothing improves unless something independent can say it did.</div>
