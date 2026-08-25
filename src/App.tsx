@@ -1,20 +1,18 @@
 import { useEffect, useState } from "react";
-import BankOpening from "./components/BankOpening";
-import Evidence from "./components/Evidence";
-import EvoSim from "./components/EvoSim";
-import Findings from "./components/Findings";
-import Patches from "./components/Patches";
-import Pipeline from "./components/Pipeline";
-import Verdict from "./components/Verdict";
+import Frontier from "./components/Frontier";
+import Laws from "./components/Laws";
+import Leaderboard from "./components/Leaderboard";
+import LoopsOpening from "./components/LoopsOpening";
+import Protocol from "./components/Protocol";
+import Stack from "./components/Stack";
 
 const NAV = [
-  { id: "boot", n: "00", l: "the bank" },
-  { id: "anatomy", n: "01", l: "pipeline" },
-  { id: "evidence", n: "02", l: "evidence" },
-  { id: "dossier", n: "03", l: "dossier" },
-  { id: "patches", n: "04", l: "patches" },
-  { id: "evsim", n: "05", l: "sandbox" },
-  { id: "verdict", n: "06", l: "ledger" },
+  { id: "boot", n: "00", l: "the loops" },
+  { id: "stack", n: "01", l: "the stack" },
+  { id: "board", n: "02", l: "leaderboard" },
+  { id: "laws", n: "03", l: "five laws" },
+  { id: "protocol", n: "04", l: "protocol" },
+  { id: "frontier", n: "05", l: "frontier" },
 ];
 
 function Nav() {
@@ -49,10 +47,10 @@ function Nav() {
     <nav className="fixed top-0 inset-x-0 z-50 border-b hairline bg-ink/85 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-5 md:px-8 h-14 flex items-center gap-6">
         <a href="#boot" className="display font-bold text-lg tracking-wide shrink-0">
-          SkillRL<span className="text-jade">²</span>
+          RSI<span className="text-gold">·</span>ATLAS
         </a>
         <span className="hidden lg:inline font-mono text-[10px] text-dim tracking-widest uppercase">
-          recursive skill evolution · forensically read
+          the recursive self-improvement stack, mapped
         </span>
         <div className="ml-auto flex items-center gap-1 overflow-x-auto scroll-slim">
           {NAV.map((item) => (
@@ -70,7 +68,7 @@ function Nav() {
         </div>
       </div>
       <div className="h-[2px] bg-line">
-        <div className="h-full bg-gradient-to-r from-jade via-gold to-coral transition-[width] duration-150" style={{ width: `${p}%` }} />
+        <div className="h-full bg-gradient-to-r from-sky via-gold to-jade transition-[width] duration-150" style={{ width: `${p}%` }} />
       </div>
     </nav>
   );
@@ -84,13 +82,12 @@ export default function App() {
       <div className="bg-noise" aria-hidden />
       <Nav />
       <main>
-        <BankOpening />
-        <Pipeline />
-        <Evidence />
-        <Findings />
-        <Patches />
-        <EvoSim />
-        <Verdict />
+        <LoopsOpening />
+        <Stack />
+        <Leaderboard />
+        <Laws />
+        <Protocol />
+        <Frontier />
       </main>
     </div>
   );
