@@ -5,12 +5,12 @@
 
 export const DWG = {
   no: "SIA-001",
-  rev: "0.0.4",
+  rev: "0.0.5",
   scale: "1 : 1",
   drafter: "this conversation",
   date: "2026",
-  sheets: 9,
-  status: "P0 LIVE · ORNITH BINDING",
+  sheets: 10,
+  status: "P0 LIVE · COGNITIVE ATLAS",
 };
 
 /* ---------------- REQ-02 resolution: the substrate ---------------- */
@@ -536,4 +536,8 @@ export const SOURCES = [
   { label: "ddp-bench — validation suite vs published numbers (ResNet-20, He et al. 2015 Table 6)", url: "https://github.com/flodl-labs/flodl/blob/main/docs/ddp-benchmark.md" },
   { label: "ornith-ai/Ornith-1.0-9B — Hugging Face model card (“self-improving family for agentic coding”)", url: "https://huggingface.co/ornith-ai/Ornith-1.0-9B" },
   { label: "Ornith Models Automate Agentic Coding With Self-Scaffolding — DevOps.com coverage", url: "https://devops.com/ornith-models-automate-agentic-coding-with-self-scaffolding/" },
+  { label: "awesome-RLVR — verifiable-rewards corpus, incl. Limit of RLVR critique", url: "https://github.com/opendilab/awesome-RLVR" },
+  { label: "Math-Shepherd — automatic process supervision (Mistral-7B 77.9% → 84%)", url: "https://arxiv.org/abs/2312.08935" },
+  { label: "LATS — Language Agent Tree Search, Zhou et al. 2023 (695 cites)", url: "https://arxiv.org/abs/2310.04406" },
+  { label: "Absolute Zero — reinforced self-play reasoning with zero data, Zhao et al. 2025", url: "https://arxiv.org/abs/2505.03335" },
 ];

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Architecture from "./components/Architecture";
+import CognitionAtlas from "./components/CognitionAtlas";
 import Epistemics from "./components/Epistemics";
 import Forge from "./components/Forge";
 import Ladder from "./components/Ladder";
@@ -20,9 +21,10 @@ const NAV = [
   { id: "rewrite", n: "06", l: "correction" },
   { id: "forge", n: "07", l: "the forge" },
   { id: "ornith", n: "08", l: "ornith" },
+  { id: "atlas", n: "09", l: "atlas" },
 ];
 
-const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith"];
+const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith", "atlas"];
 
 function Nav() {
   const [p, setP] = useState(0);
@@ -110,6 +112,7 @@ function Shell() {
         <Rewrite />
         <Forge />
         <Ornith />
+        <CognitionAtlas />
       </main>
     </div>
   );
