@@ -135,7 +135,7 @@ export default function TitleSheet() {
                   <span className="text-[0.62em] text-fog">COMPLETE ARCHITECTURE</span>
                 </h1>
                 <div className="mt-6 flex flex-wrap gap-3 items-center">
-                  <span className="stamp text-[11px]">rev 0.0.3</span>
+                  <span className="stamp text-[11px]">rev 0.0.4</span>
                   <span className="stamp text-[11px]">substrate: api-only</span>
                   <span className="stamp stamp-gold text-[11px]">do not climb past L3 alone</span>
                 </div>

@@ -5,12 +5,12 @@
 
 export const DWG = {
   no: "SIA-001",
-  rev: "0.0.3",
+  rev: "0.0.4",
   scale: "1 : 1",
   drafter: "this conversation",
   date: "2026",
-  sheets: 8,
-  status: "P0 LIVE · L−1 BRIDGE",
+  sheets: 9,
+  status: "P0 LIVE · ORNITH BINDING",
 };
 
 /* ---------------- REQ-02 resolution: the substrate ---------------- */
@@ -534,4 +534,6 @@ export const SOURCES = [
   { label: "flodl-labs/flodl — Rust deep learning framework, README read in full (v0.8.0)", url: "https://github.com/flodl-labs/flodl" },
   { label: "flodl-hf — HuggingFace integration crate, parity matrix + verify-export round-trip", url: "https://crates.io/crates/flodl-hf" },
   { label: "ddp-bench — validation suite vs published numbers (ResNet-20, He et al. 2015 Table 6)", url: "https://github.com/flodl-labs/flodl/blob/main/docs/ddp-benchmark.md" },
+  { label: "ornith-ai/Ornith-1.0-9B — Hugging Face model card (“self-improving family for agentic coding”)", url: "https://huggingface.co/ornith-ai/Ornith-1.0-9B" },
+  { label: "Ornith Models Automate Agentic Coding With Self-Scaffolding — DevOps.com coverage", url: "https://devops.com/ornith-models-automate-agentic-coding-with-self-scaffolding/" },
 ];

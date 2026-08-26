@@ -4,6 +4,7 @@ import Epistemics from "./components/Epistemics";
 import Forge from "./components/Forge";
 import Ladder from "./components/Ladder";
 import LedgerSheet from "./components/LedgerSheet";
+import Ornith from "./components/Ornith";
 import Req04Plan from "./components/Req04Plan";
 import Rewrite from "./components/Rewrite";
 import TitleSheet from "./components/TitleSheet";
@@ -18,9 +19,10 @@ const NAV = [
   { id: "req04", n: "05", l: "req-04" },
   { id: "rewrite", n: "06", l: "correction" },
   { id: "forge", n: "07", l: "the forge" },
+  { id: "ornith", n: "08", l: "ornith" },
 ];
 
-const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge"];
+const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith"];
 
 function Nav() {
   const [p, setP] = useState(0);
@@ -107,6 +109,7 @@ function Shell() {
         <Req04Plan />
         <Rewrite />
         <Forge />
+        <Ornith />
       </main>
     </div>
   );

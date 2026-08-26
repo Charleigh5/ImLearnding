@@ -13,6 +13,7 @@ const SHEET_LABEL: Record<string, string> = {
   req04: "05 req-04",
   rewrite: "06 correction",
   forge: "07 forge",
+  ornith: "08 ornith",
 };
 
 const TYPE_META: Record<string, { g: string; c: string }> = {
