@@ -8,6 +8,7 @@ import LedgerSheet from "./components/LedgerSheet";
 import Ornith from "./components/Ornith";
 import Req04Plan from "./components/Req04Plan";
 import Rewrite from "./components/Rewrite";
+import Sandbox from "./components/Sandbox";
 import TitleSheet from "./components/TitleSheet";
 import { SIAProvider, useDwellTracking, useSIA } from "./core/SIAContext";
 
@@ -22,9 +23,10 @@ const NAV = [
   { id: "forge", n: "07", l: "the forge" },
   { id: "ornith", n: "08", l: "ornith" },
   { id: "atlas", n: "09", l: "atlas" },
+  { id: "sandbox", n: "10", l: "v3 sandbox" },
 ];
 
-const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith", "atlas"];
+const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith", "atlas", "sandbox"];
 
 function Nav() {
   const [p, setP] = useState(0);
@@ -113,6 +115,7 @@ function Shell() {
         <Forge />
         <Ornith />
         <CognitionAtlas />
+        <Sandbox />
       </main>
     </div>
   );

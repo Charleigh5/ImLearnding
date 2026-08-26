@@ -5,12 +5,12 @@
 
 export const DWG = {
   no: "SIA-001",
-  rev: "0.0.5",
+  rev: "0.0.6",
   scale: "1 : 1",
   drafter: "this conversation",
   date: "2026",
-  sheets: 10,
-  status: "P0 LIVE · COGNITIVE ATLAS",
+  sheets: 11,
+  status: "P0 LIVE · V3 SANDBOX",
 };
 
 /* ---------------- REQ-02 resolution: the substrate ---------------- */

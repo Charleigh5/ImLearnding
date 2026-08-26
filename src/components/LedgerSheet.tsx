@@ -15,6 +15,7 @@ const SHEET_LABEL: Record<string, string> = {
   forge: "07 forge",
   ornith: "08 ornith",
   atlas: "09 atlas",
+  sandbox: "10 sandbox",
 };
 
 const TYPE_META: Record<string, { g: string; c: string }> = {
