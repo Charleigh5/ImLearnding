@@ -5,12 +5,12 @@
 
 export const DWG = {
   no: "SIA-001",
-  rev: "0.0.7",
+  rev: "0.0.8",
   scale: "1 : 1",
   drafter: "this conversation",
   date: "2026",
-  sheets: 12,
-  status: "P0 LIVE · SPINE EXECUTED",
+  sheets: 13,
+  status: "P0 LIVE · GROUND TRUTH BENCH",
 };
 
 /* ---------------- REQ-02 resolution: the substrate ---------------- */
@@ -45,7 +45,7 @@ export const REQ_STATUS: Record<string, { status: "answered" | "partial" | "pend
       "Resolved by the environment itself: API-only substrate, browser persistence, zero training access. Consequence — L−1 dead, L0–L3 live, L4–L5 anchored. P0 moved from spec to build; this site now runs it on itself.",
   },
   "REQ-03": { status: "pending" },
-  "REQ-04": { status: "partial", note: "planned — sheet 05. Set seeded with 3 live specimens; protocol + judge + wiring designed; awaiting your P3 grading." },
+  "REQ-04": { status: "partial", note: "executed to the one-grader limit — sheet 12. 16 real cases (failures included), dual references, live κ bench, judge prompt + JSONL export shipped. One human grading pass completes the anchor." },
   "REQ-05": { status: "pending" },
   "REQ-06": { status: "pending" },
   "REQ-07": { status: "partial" },

@@ -6,6 +6,7 @@ import Forge from "./components/Forge";
 import Ladder from "./components/Ladder";
 import LedgerSheet from "./components/LedgerSheet";
 import Ornith from "./components/Ornith";
+import Req04Exec from "./components/Req04Exec";
 import Req04Plan from "./components/Req04Plan";
 import Rewrite from "./components/Rewrite";
 import Sandbox from "./components/Sandbox";
@@ -54,9 +55,10 @@ const NAV = [
   { id: "atlas", n: "09", l: "atlas" },
   { id: "sandbox", n: "10", l: "v3 sandbox" },
   { id: "spine", n: "11", l: "spine" },
+  { id: "req04exec", n: "12", l: "ground truth" },
 ];
 
-const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith", "atlas", "sandbox", "spine"];
+const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith", "atlas", "sandbox", "spine", "req04exec"];
 
 function Nav() {
   const [p, setP] = useState(0);
@@ -147,6 +149,7 @@ function Shell() {
         <CognitionAtlas />
         <Sandbox />
         <Spine />
+        <Req04Exec />
       </main>
     </div>
   );

@@ -17,6 +17,7 @@ const SHEET_LABEL: Record<string, string> = {
   atlas: "09 atlas",
   sandbox: "10 sandbox",
   spine: "11 spine",
+  req04exec: "12 ground truth",
 };
 
 const TYPE_META: Record<string, { g: string; c: string }> = {
