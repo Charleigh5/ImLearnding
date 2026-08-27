@@ -9,8 +9,37 @@ import Ornith from "./components/Ornith";
 import Req04Plan from "./components/Req04Plan";
 import Rewrite from "./components/Rewrite";
 import Sandbox from "./components/Sandbox";
+import Spine from "./components/Spine";
 import TitleSheet from "./components/TitleSheet";
 import { SIAProvider, useDwellTracking, useSIA } from "./core/SIAContext";
+import { Component, type ReactNode } from "react";
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen flex items-center justify-center px-6">
+          <div className="panel max-w-xl w-full p-8 border-l-2 border-l-stamp">
+            <div className="kicker text-stamp">render fault — shown, not swallowed</div>
+            <p className="font-mono text-sm text-paper mt-4 break-words">{String(this.state.error)}</p>
+            <p className="text-fog text-sm mt-4 leading-relaxed">
+              A component crashed and the boundary caught it, so you see this instead of a blank page. The stack is in
+              the browser console; a hard refresh usually clears transient state.
+            </p>
+            <button className="btn btn-solid mt-6" onClick={() => window.location.reload()}>
+              ↺ reload drawing
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const NAV = [
   { id: "boot", n: "00", l: "title sheet" },
@@ -24,9 +53,10 @@ const NAV = [
   { id: "ornith", n: "08", l: "ornith" },
   { id: "atlas", n: "09", l: "atlas" },
   { id: "sandbox", n: "10", l: "v3 sandbox" },
+  { id: "spine", n: "11", l: "spine" },
 ];
 
-const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith", "atlas", "sandbox"];
+const TRACKED = ["boot", "epistemics", "architecture", "ladder", "p0", "req04", "rewrite", "forge", "ornith", "atlas", "sandbox", "spine"];
 
 function Nav() {
   const [p, setP] = useState(0);
@@ -116,6 +146,7 @@ function Shell() {
         <Ornith />
         <CognitionAtlas />
         <Sandbox />
+        <Spine />
       </main>
     </div>
   );
@@ -123,8 +154,10 @@ function Shell() {
 
 export default function App() {
   return (
-    <SIAProvider>
-      <Shell />
-    </SIAProvider>
+    <ErrorBoundary>
+      <SIAProvider>
+        <Shell />
+      </SIAProvider>
+    </ErrorBoundary>
   );
 }
