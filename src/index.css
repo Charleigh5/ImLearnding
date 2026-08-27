@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Michroma", ui-sans-serif, sans-serif;
+  --font-body: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #0b1626;
+  --color-deep: #0e1b2e;
+  --color-panel: #101f34;
+  --color-raise: #15273f;
+  --color-line: #1c3050;
+  --color-line2: #2a4368;
+  --color-cyan: #7fd9ea;
+  --color-cyandim: #3f7d92;
+  --color-paper: #e9f1f7;
+  --color-fog: #94a9c4;
+  --color-dim: #5c7492;
+  --color-stamp: #ff5f4d;
+  --color-gold: #f2c14e;
+  --color-jade: #3ad6a0;
+  --color-sky: #6fb3ff;
+  --color-heat: #ff8a4d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(127, 217, 234, 0.3);
+  color: #f2fbff;
+}
+
+/* ---------- drafting-paper ambient background ---------- */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1200px 800px at 12% -6%, rgba(127, 217, 234, 0.075), transparent 58%),
+    radial-gradient(900px 620px at 96% 24%, rgba(242, 193, 78, 0.055), transparent 55%),
+    radial-gradient(1000px 800px at 50% 116%, rgba(58, 214, 160, 0.05), transparent 60%),
+    var(--color-ink);
+}
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(127, 217, 234, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 217, 234, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(127, 217, 234, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 217, 234, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  mask-image: radial-gradient(1400px 1000px at 50% 10%, #000 30%, transparent 94%);
+}
+.bg-noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- drawing sheet chrome ---------- */
+.sheet-frame {
+  position: relative;
+  border: 1px solid var(--color-line2);
+  outline: 1px solid var(--color-line);
+  outline-offset: 5px;
+}
+.crop::before,
+.crop::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-cyandim);
+  border-style: solid;
+}
+.crop::before {
+  top: -10px;
+  left: -10px;
+  border-width: 1px 0 0 1px;
+}
+.crop::after {
+  bottom: -10px;
+  right: -10px;
+  border-width: 0 1px 1px 0;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(21, 39, 63, 0.5), rgba(16, 31, 52, 0.9));
+  border: 1px solid var(--color-line);
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.8);
+}
+.hairline {
+  border-color: var(--color-line);
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-fog);
+}
+.display {
+  font-family: var(--font-display);
+}
+
+/* ---------- rubber stamps ---------- */
+.stamp {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-stamp);
+  border: 2px solid var(--color-stamp);
+  padding: 4px 12px;
+  transform: rotate(-7deg);
+  display: inline-block;
+  opacity: 0.85;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='0.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+.stamp-gold {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+  transform: rotate(4deg);
+}
+
+/* ---------- reveal on scroll ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rv.on {
+  opacity: 1;
+  transform: none;
+}
+.rv-l { transform: translateX(-26px); }
+.rv-r { transform: translateX(26px); }
+.rv-l.on, .rv-r.on { transform: none; }
+
+/* ---------- motion ---------- */
+.spin-slow { animation: spin 70s linear infinite; }
+.spin-rev { animation: spin 110s linear infinite reverse; }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.pulse-dot {
+  animation: pulsedot 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pulsedot {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.row-in {
+  animation: rowIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.stamp-in {
+  animation: stampIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+@keyframes stampIn {
+  0% { opacity: 0; transform: scale(1.45) rotate(-4deg); }
+  60% { opacity: 1; transform: scale(0.96) rotate(0.5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.dashflow {
+  stroke-dasharray: 6 7;
+  animation: dashmove 1.5s linear infinite;
+}
+@keyframes dashmove {
+  to { stroke-dashoffset: -26; }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--color-cyan);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- ticker ---------- */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 48s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-line2);
+  padding: 10px 18px;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: rgba(21, 39, 63, 0.5);
+  color: var(--color-paper);
+}
+.btn:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -12px rgba(127, 217, 234, 0.35);
+}
+.btn-solid {
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+  color: #07202a;
+}
+.btn-solid:hover {
+  background: #a5e8f5;
+  color: #07202a;
+  box-shadow: 0 14px 34px -12px rgba(127, 217, 234, 0.5);
+}
+
+/* ---------- subsystem blocks ---------- */
+.subsys {
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+}
+.subsys:hover {
+  transform: translateX(4px);
+  border-color: var(--color-cyan) !important;
+}
+.subsys.active {
+  border-color: var(--color-cyan) !important;
+  background: rgba(127, 217, 234, 0.07);
+  box-shadow: 0 0 0 1px rgba(127, 217, 234, 0.4), 0 12px 34px -18px rgba(127, 217, 234, 0.5);
+}
+
+.scroll-slim::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-slim::-webkit-scrollbar-thumb { background: var(--color-line2); }
+.scroll-slim::-webkit-scrollbar-track { background: transparent; }
+
+.link-ext {
+  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 1px dotted var(--color-line2);
+}
+.link-ext:hover {
+  color: var(--color-cyan);
+  border-color: var(--color-cyan);
+}
