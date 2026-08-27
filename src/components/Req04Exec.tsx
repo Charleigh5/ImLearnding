@@ -183,6 +183,70 @@ export default function Req04Exec() {
           sub="Sheet 05 planned the set. This sheet executes everything one grader can execute: the complete seed corpus — all sixteen extractable turns, failures included — dual-referenced grading with live κ, an adjudication queue, the anchored judge prompt, and an export pipeline. The single remaining step is a human grading pass, and the bench below is that pass."
         />
 
+        {/* self-test — device matrix */}
+        <Reveal>
+          <div className="panel p-5 md:p-7 mb-6 border-l-2 border-l-jade">
+            <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
+              <div className="kicker text-jade">self-test — can I run this on my phone?</div>
+              <span className="stamp stamp-gold text-[10px]">short answer: yes</span>
+            </div>
+            <div className="grid lg:grid-cols-2 gap-6">
+              <div>
+                <div className="font-mono text-[10px] text-dim tracking-[0.2em] uppercase mb-3">three tests · any browser · no PC</div>
+                <div className="space-y-3">
+                  {[
+                    {
+                      t: "the bench, below",
+                      d: "Grade any 3 cases and watch live κ. ~5 min on a phone, ~3 on a PC. Nothing installs; it runs on this page and persists in this browser.",
+                      tag: "2–5 min",
+                    },
+                    {
+                      t: "judge calibration",
+                      d: "Copy the judge prompt (button on the artifact block), paste it plus one case into any AI chat, and compare its four scores with the dual reference. Agreement within 1 point on 3 of 4 dims = the judge passes its human-parity gate.",
+                      tag: "2 min",
+                    },
+                    {
+                      t: "the live loop · sheet 04",
+                      d: "Browse for a few minutes, watch the ledger stream and a verdict land, veto one path. The whole P0 instrument is browser-side — the phone is a valid test rig.",
+                      tag: "3 min",
+                    },
+                  ].map((x) => (
+                    <div key={x.t} className="group border hairline bg-deep/50 p-4 hover:border-jade/40 transition-colors duration-200">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="display text-[14px] text-paper group-hover:text-jade transition-colors duration-200">{x.t}</span>
+                        <span className="font-mono text-[9.5px] text-jade shrink-0">{x.tag}</span>
+                      </div>
+                      <p className="text-fog text-[12px] leading-relaxed mt-1.5">{x.d}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="font-mono text-[10px] text-dim tracking-[0.2em] uppercase mb-3">what genuinely needs a PC — and when</div>
+                <div className="space-y-2">
+                  {[
+                    { l: "this site + the bench + the loop", v: "no PC · any modern phone browser", tone: "text-jade" },
+                    { l: "the human grading pass", v: "no PC · phone fine, landscape helps", tone: "text-jade" },
+                    { l: "judge calibration", v: "no PC · any chat UI", tone: "text-jade" },
+                    { l: "python scripts (decontam, PRM labeling)", v: "any PC · no GPU needed", tone: "text-gold" },
+                    { l: "training runs (spine L2 / K3 / V1 / L1)", v: "local GPU machine · later phases", tone: "text-stamp" },
+                  ].map((r) => (
+                    <div key={r.l} className="flex items-center justify-between gap-4 border-b hairline pb-2 last:border-b-0">
+                      <span className="font-mono text-[11px] text-fog">{r.l}</span>
+                      <span className={`font-mono text-[10px] text-right shrink-0 ${r.tone}`}>{r.v}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="font-mono text-[10px] text-dim mt-4 leading-relaxed">
+                  // ground truth is the one phase that needs{" "}
+                  <span className="text-jade">no hardware at all</span> —
+                  <br />// which is exactly why it goes first.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
         {/* phase execution strip */}
         <Reveal>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-line border hairline">
